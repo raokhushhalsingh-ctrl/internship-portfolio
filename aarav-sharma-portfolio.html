@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarav Sharma | Student Portfolio</title>
+<meta name="description" content="Aarav Sharma - Grade 8 Student Portfolio | GEMMA Club Member | Future Aerospace Engineer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES & THEMING
+   ============================================================ */
+:root {
+  --bg-p:#f8f9ff; --bg-s:#ffffff; --bg-c:#ffffff;
+  --tx-p:#1a1a2e; --tx-s:#4a4a6a; --tx-m:#8888aa;
+  --acc:#e94560; --acc2:#0f3460;
+  --grad:linear-gradient(135deg,#e94560,#ff6b35);
+  --grad2:linear-gradient(135deg,#1a1a2e,#0f3460);
+  --brd:#e8e8f0;
+  --sh:0 4px 24px rgba(0,0,0,.08);
+  --sh-h:0 12px 48px rgba(233,69,96,.22);
+  --nav:rgba(248,249,255,.96);
+  --radius:16px;
+}
+[data-theme="dark"] {
+  --bg-p:#0d0d1a; --bg-s:#111827; --bg-c:#1a1a2e;
+  --tx-p:#e8e8ff; --tx-s:#a0a0c0; --tx-m:#606080;
+  --brd:#252540;
+  --sh:0 4px 24px rgba(0,0,0,.5);
+  --sh-h:0 12px 48px rgba(233,69,96,.3);
+  --nav:rgba(10,10,22,.97);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;background:var(--bg-p);color:var(--tx-p);line-height:1.65;transition:background .35s,color .35s;overflow-x:hidden}
+::selection{background:rgba(233,69,96,.25);color:var(--tx-p)}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+
+/* ============================================================
+   CUSTOM CURSOR (desktop only)
+   ============================================================ */
+@media(hover:hover){
+  *{cursor:none!important}
+  .cur{position:fixed;pointer-events:none;z-index:99999;mix-blend-mode:difference}
+  .cur-dot{width:8px;height:8px;background:#fff;border-radius:50%;transform:translate(-50%,-50%);transition:transform .1s}
+  .cur-ring{width:36px;height:36px;border:1.5px solid rgba(233,69,96,.7);border-radius:50%;transform:translate(-50%,-50%);transition:all .18s ease;left:0;top:0}
+  .cur-ring.expand{transform:translate(-50%,-50%) scale(1.6);opacity:.5}
+}
+@media(hover:none){.cur{display:none}}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loader{position:fixed;inset:0;z-index:99998;background:#0d0d1a;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#loader.out{opacity:0;visibility:hidden}
+.ld-logo{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;color:#fff;margin-bottom:2rem;animation:ldpulse 1.2s ease-in-out infinite}
+.ld-logo span{color:#e94560}
+@keyframes ldpulse{0%,100%{opacity:.6;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}
+.ld-bar{width:240px;height:3px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.ld-fill{height:100%;background:var(--grad);border-radius:3px;width:0;animation:ldbar 1.6s ease forwards}
+@keyframes ldbar{0%{width:0}60%{width:70%}100%{width:100%}}
+.ld-text{font-size:.78rem;color:#7090b0;margin-top:1rem;font-family:'JetBrains Mono',monospace;letter-spacing:.1em}
+
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--grad);z-index:9999;width:0;transition:width .08s}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+nav{position:fixed;top:0;width:100%;background:var(--nav);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--brd);z-index:1000;transition:all .3s}
+nav.scrolled{box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.ni{max-width:1200px;margin:0 auto;padding:0 2rem;height:66px;display:flex;align-items:center;justify-content:space-between}
+.nlogo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.35rem;color:var(--tx-p);transition:color .2s}
+.nlogo span{color:var(--acc)}
+.nlinks{display:flex;align-items:center;gap:.2rem;list-style:none}
+.nlinks a{font-size:.82rem;font-weight:500;color:var(--tx-s);padding:.36rem .65rem;border-radius:7px;transition:all .2s;white-space:nowrap}
+.nlinks a:hover,.nlinks a.active{color:var(--acc);background:rgba(233,69,96,.09)}
+.nright{display:flex;align-items:center;gap:.8rem}
+.dtog{background:none;border:1.5px solid var(--brd);border-radius:22px;padding:.3rem .8rem;cursor:pointer;font-size:.95rem;color:var(--tx-s);transition:all .2s;font-family:inherit}
+.dtog:hover{border-color:var(--acc);color:var(--acc)}
+/* Hamburger */
+.hbg{display:none;background:none;border:none;cursor:pointer;padding:4px;flex-direction:column;gap:5px;z-index:1001}
+.hbg span{display:block;width:24px;height:2px;background:var(--tx-p);border-radius:2px;transition:all .3s}
+.hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hbg.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* Mobile Drawer */
+.drawer{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--bg-c);border-left:1px solid var(--brd);z-index:999;transition:right .3s cubic-bezier(.4,0,.2,1);padding:90px 2rem 2rem;display:flex;flex-direction:column;gap:.4rem;box-shadow:-10px 0 40px rgba(0,0,0,.15)}
+.drawer.open{right:0}
+.drawer a{display:block;font-size:.95rem;font-weight:600;color:var(--tx-p);padding:.75rem 1rem;border-radius:10px;transition:all .2s}
+.drawer a:hover{background:rgba(233,69,96,.08);color:var(--acc);padding-left:1.4rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:998;opacity:0;visibility:hidden;transition:all .3s}
+.overlay.show{opacity:1;visibility:visible}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#hero{min-height:100vh;background:var(--grad2);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:66px}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-glow{position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(233,69,96,.15) 0%,transparent 70%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:glowpulse 4s ease-in-out infinite}
+@keyframes glowpulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{position:absolute;border-radius:50%;background:rgba(255,255,255,.18);animation:pfloat linear infinite}
+@keyframes pfloat{0%{transform:translateY(110vh) rotate(0);opacity:0}8%{opacity:1}92%{opacity:.4}100%{transform:translateY(-10vh) rotate(720deg);opacity:0}}
+.hc{max-width:1200px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+/* Left */
+.hbadge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(233,69,96,.15);border:1px solid rgba(233,69,96,.35);color:#ffaabb;font-size:.76rem;font-weight:700;padding:.35rem 1rem;border-radius:20px;margin-bottom:1.6rem;letter-spacing:.06em;text-transform:uppercase;animation:fadein .8s ease}
+.hname{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:700;color:#fff;line-height:1.1;margin-bottom:.6rem;animation:fadein .9s ease}
+.hname .hl{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.htype{font-size:1rem;color:#a0c4ff;margin-bottom:.4rem;font-weight:500;min-height:1.5em;animation:fadein 1s ease}
+.hschool{font-size:.85rem;color:#6080a0;margin-bottom:1.6rem;font-family:'JetBrains Mono',monospace;animation:fadein 1.1s ease}
+.hquote{font-size:.95rem;color:#c0d8f0;border-left:3px solid #e94560;padding:.2rem 0 .2rem 1.1rem;margin-bottom:2rem;font-style:italic;line-height:1.85;animation:fadein 1.2s ease}
+.hcta{display:flex;gap:.9rem;flex-wrap:wrap;animation:fadein 1.3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.btn-p{background:var(--grad);color:#fff;border:none;padding:.82rem 1.8rem;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .3s;box-shadow:0 4px 18px rgba(233,69,96,.35);font-family:inherit}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(233,69,96,.55)}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.28);padding:.82rem 1.8rem;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .3s;font-family:inherit}
+.btn-o:hover{border-color:#e94560;color:#ffaabb;background:rgba(233,69,96,.1)}
+/* Right card */
+.hpw{display:flex;justify-content:center;animation:fadein 1s ease}
+.hcard{background:rgba(255,255,255,.05);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:2rem 1.8rem;text-align:center;width:100%;max-width:340px;transition:transform .3s;position:relative;overflow:hidden}
+.hcard::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(233,69,96,.12),transparent 70%);pointer-events:none}
+.hcard:hover{transform:translateY(-6px)}
+.havatar{width:150px;height:150px;border-radius:50%;background:var(--grad);margin:0 auto 1.4rem;display:flex;align-items:center;justify-content:center;font-size:3.5rem;border:4px solid rgba(233,69,96,.45);position:relative;box-shadow:0 0 0 8px rgba(233,69,96,.1)}
+.status-dot{position:absolute;bottom:8px;right:8px;width:18px;height:18px;background:#22c55e;border-radius:50%;border:3px solid rgba(0,0,0,.4)}
+.status-dot::after{content:'';position:absolute;inset:-3px;border-radius:50%;background:rgba(34,197,94,.35);animation:statusping 1.5s ease infinite}
+@keyframes statusping{0%{transform:scale(.8);opacity:1}100%{transform:scale(2);opacity:0}}
+.hcn{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;color:#fff;margin-bottom:.3rem}
+.hcd{font-size:.8rem;color:#90b0d0;margin-bottom:.2rem}
+.htags{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:1rem}
+.htag{background:rgba(233,69,96,.15);border:1px solid rgba(233,69,96,.3);color:#ffaabb;font-size:.7rem;padding:.22rem .65rem;border-radius:12px;font-weight:600}
+.hmstats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.3rem}
+.hmstat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.6rem .3rem;text-align:center}
+.hmnum{font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:700;color:#e94560}
+.hmlbl{font-size:.6rem;color:#7090b0;margin-top:.1rem}
+
+/* ============================================================
+   TICKER / MARQUEE
+   ============================================================ */
+.ticker{background:#e94560;padding:.55rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;gap:3rem;animation:ticker 25s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tick-item{font-size:.78rem;font-weight:700;color:#fff;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem}
+
+/* ============================================================
+   WAVE DIVIDERS
+   ============================================================ */
+.wave-top,.wave-bot{display:block;width:100%;overflow:hidden;line-height:0}
+.wave-top svg,.wave-bot svg{display:block;width:100%}
+
+/* ============================================================
+   SECTION COMMONS
+   ============================================================ */
+section{padding:5.5rem 0}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.16em;margin-bottom:.6rem}
+.stitle{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.75rem,3.8vw,2.4rem);font-weight:700;color:var(--tx-p);margin-bottom:.8rem;line-height:1.2}
+.sdesc{color:var(--tx-s);font-size:.96rem;max-width:600px;margin-bottom:3rem;line-height:1.75}
+.shdr{margin-bottom:3rem}
+
+/* Fade-in animation */
+.fi{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s ease}
+.fi.vis{opacity:1;transform:translateY(0)}
+.fi-l{opacity:0;transform:translateX(-30px);transition:opacity .65s ease,transform .65s ease}
+.fi-l.vis{opacity:1;transform:translateX(0)}
+.fi-r{opacity:0;transform:translateX(30px);transition:opacity .65s ease,transform .65s ease}
+.fi-r.vis{opacity:1;transform:translateX(0)}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+#about{background:var(--bg-s)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.adetails{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.dcard{background:var(--bg-c);border:1px solid var(--brd);border-radius:var(--radius);padding:1.25rem;transition:all .3s}
+.dcard:hover{border-color:var(--acc);box-shadow:var(--sh-h);transform:translateY(-3px)}
+.dico{font-size:1.4rem;margin-bottom:.45rem}
+.dlbl{font-size:.7rem;font-family:'JetBrains Mono',monospace;color:var(--tx-m);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem}
+.dval{font-weight:600;color:var(--tx-p);font-size:.9rem}
+.atext h3{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;color:var(--tx-p);margin-bottom:1rem}
+.atext p{color:var(--tx-s);margin-bottom:.85rem;line-height:1.82}
+.ilist{display:flex;flex-wrap:wrap;gap:.42rem;margin-top:.9rem}
+.itag{background:var(--bg-p);border:1.5px solid var(--brd);color:var(--tx-s);padding:.28rem .82rem;border-radius:20px;font-size:.8rem;font-weight:500;transition:all .2s}
+.itag:hover{border-color:var(--acc);color:var(--acc);background:rgba(233,69,96,.05)}
+
+/* ============================================================
+   STATS
+   ============================================================ */
+#stats{background:var(--grad2);padding:4.5rem 0}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.scard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:2rem 1.5rem;text-align:center;transition:all .35s;cursor:default}
+.scard:hover{background:rgba(233,69,96,.12);border-color:rgba(233,69,96,.35);transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.sico{font-size:2.2rem;margin-bottom:.9rem}
+.snum{font-family:'Space Grotesk',sans-serif;font-size:2.8rem;font-weight:700;color:#e94560;line-height:1;margin-bottom:.4rem}
+.slbl{color:#a0c4ff;font-size:.88rem;font-weight:500}
+
+/* ============================================================
+   VIDEO INTRO
+   ============================================================ */
+#video-intro{background:var(--bg-p);padding:5rem 0}
+.vidbox{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.vid-left h3{font-family:'Space Grotesk',sans-serif;font-size:1.85rem;font-weight:700;color:var(--tx-p);margin-bottom:1rem;line-height:1.25}
+.vid-left p{color:var(--tx-s);line-height:1.8;margin-bottom:1rem}
+.vid-feats{display:flex;flex-direction:column;gap:.7rem;margin-top:1.5rem}
+.vfeat{display:flex;align-items:flex-start;gap:.75rem;font-size:.9rem;color:var(--tx-s)}
+.vfeat-ico{width:32px;height:32px;border-radius:8px;background:rgba(233,69,96,.1);border:1px solid rgba(233,69,96,.2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.vid-wrap{border-radius:20px;overflow:hidden;border:3px solid rgba(233,69,96,.25);box-shadow:0 20px 60px rgba(0,0,0,.25);position:relative;aspect-ratio:16/9;background:var(--grad2)}
+.vid-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center}
+.vid-play{width:72px;height:72px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;box-shadow:0 0 0 12px rgba(233,69,96,.15);animation:playpulse 2s ease infinite}
+@keyframes playpulse{0%,100%{box-shadow:0 0 0 12px rgba(233,69,96,.15)}50%{box-shadow:0 0 0 20px rgba(233,69,96,.05)}}
+.vid-play:hover{transform:scale(1.1);box-shadow:0 0 0 16px rgba(233,69,96,.2)}
+.vid-play-ico{font-size:1.6rem;margin-left:.3rem}
+.vid-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;color:#fff}
+.vid-sub{font-size:.8rem;color:#a0c4ff}
+.vid-badge{position:absolute;top:1rem;left:1rem;background:rgba(233,69,96,.9);color:#fff;font-size:.68rem;font-weight:700;padding:.25rem .75rem;border-radius:20px;text-transform:uppercase;letter-spacing:.05em}
+
+/* ============================================================
+   ACADEMICS
+   ============================================================ */
+#academics{background:var(--bg-s)}
+.awrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.gtable{background:var(--bg-c);border-radius:var(--radius);overflow:hidden;border:1px solid var(--brd);box-shadow:var(--sh)}
+.gtable table{width:100%;border-collapse:collapse}
+.gtable thead{background:var(--grad2)}
+.gtable th{padding:.9rem 1.4rem;text-align:left;font-size:.76rem;font-weight:600;color:#a0c4ff;text-transform:uppercase;letter-spacing:.06em;font-family:'JetBrains Mono',monospace}
+.gtable td{padding:.88rem 1.4rem;border-bottom:1px solid var(--brd);color:var(--tx-p);font-size:.9rem}
+.gtable tr:last-child td{border-bottom:none}
+.gtable tbody tr{transition:background .2s}
+.gtable tbody tr:hover td{background:rgba(233,69,96,.04)}
+.gbadge{display:inline-block;padding:.18rem .65rem;border-radius:7px;font-weight:700;font-size:.8rem;font-family:'JetBrains Mono',monospace}
+.ap{background:rgba(16,185,129,.14);color:#10b981}
+.a{background:rgba(59,130,246,.14);color:#3b82f6}
+.bp{background:rgba(245,158,11,.14);color:#f59e0b}
+.overall{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(233,69,96,.08),rgba(15,52,96,.08));border-top:1px solid var(--brd);padding:.9rem 1.4rem;font-weight:700;font-size:.92rem}
+.overall span:last-child{color:var(--acc);font-family:'JetBrains Mono',monospace}
+.pchart h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;color:var(--tx-p);margin-bottom:1.3rem}
+.pitem{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem}
+.phdr{display:flex;justify-content:space-between;align-items:center}
+.pname{font-size:.87rem;font-weight:500;color:var(--tx-p)}
+.ppct{font-size:.8rem;font-weight:600;color:var(--acc);font-family:'JetBrains Mono',monospace}
+.pbar{height:9px;background:var(--brd);border-radius:5px;overflow:hidden}
+.pfill{height:100%;background:var(--grad);border-radius:5px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.rank-box{margin-top:1.5rem;padding:1rem 1.2rem;background:var(--bg-p);border-radius:12px;border:1px solid var(--brd)}
+.rank-box .rlbl{font-size:.76rem;color:var(--tx-m);margin-bottom:.25rem}
+.rank-box .rval{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--acc)}
+.rank-box .rsub{font-size:.78rem;color:var(--tx-s)}
+
+/* ============================================================
+   CLUBS
+   ============================================================ */
+#clubs{background:var(--bg-p)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.4rem}
+.cclub{background:var(--bg-c);border:1px solid var(--brd);border-radius:var(--radius);padding:1.75rem;transition:all .3s;position:relative;overflow:hidden;cursor:default}
+.cclub::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.cclub:hover::before{transform:scaleX(1)}
+.cclub:hover{transform:translateY(-5px);box-shadow:var(--sh-h);border-color:rgba(233,69,96,.25)}
+.clubi{font-size:2.4rem;margin-bottom:.85rem}
+.cname{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:var(--tx-p);margin-bottom:.65rem}
+.cdetails{display:flex;flex-direction:column;gap:.28rem}
+.cdet{display:flex;align-items:flex-start;gap:.45rem;font-size:.79rem;color:var(--tx-s)}
+.cdet::before{content:'→';color:var(--acc);flex-shrink:0}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+#achievements{background:var(--bg-s)}
+.tl{position:relative;padding-left:2.2rem}
+.tl::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,#e94560 0%,#7c3aed 50%,#0f3460 100%)}
+.titem{position:relative;padding:0 0 2.8rem 2.5rem;opacity:0;transform:translateX(-22px);transition:all .55s ease}
+.titem.vis{opacity:1;transform:translateX(0)}
+.titem:last-child{padding-bottom:0}
+.tdot{position:absolute;left:-2.85rem;top:.1rem;width:22px;height:22px;border-radius:50%;background:#e94560;border:3px solid var(--bg-s);box-shadow:0 0 0 4px rgba(233,69,96,.25),0 0 15px rgba(233,69,96,.3)}
+.tcard{background:var(--bg-c);border:1px solid var(--brd);border-radius:var(--radius);padding:1.5rem;transition:all .3s}
+.tcard:hover{box-shadow:var(--sh-h);border-color:rgba(233,69,96,.25);transform:translateX(4px)}
+.tmedal{display:inline-flex;align-items:center;gap:.4rem;font-size:.71rem;font-weight:700;padding:.2rem .72rem;border-radius:20px;margin-bottom:.55rem;text-transform:uppercase;letter-spacing:.05em;font-family:'JetBrains Mono',monospace}
+.tm-gold{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);color:#f59e0b}
+.tm-silver{background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);color:#a855f7}
+.tm-bronze{background:rgba(251,146,60,.12);border:1px solid rgba(251,146,60,.3);color:#fb923c}
+.tm-blue{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);color:#3b82f6}
+.tm-green{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#10b981}
+.tm-gray{background:rgba(107,114,128,.12);border:1px solid rgba(107,114,128,.3);color:#9ca3af}
+.tevent{font-family:'Space Grotesk',sans-serif;font-size:1.08rem;font-weight:700;color:var(--tx-p);margin-bottom:.3rem}
+.tdesc{font-size:.86rem;color:var(--tx-s);line-height:1.72}
+
+/* ============================================================
+   PROJECTS
+   ============================================================ */
+#projects{background:var(--bg-p)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pcard{background:var(--bg-c);border:1px solid var(--brd);border-radius:var(--radius);overflow:hidden;transition:all .35s}
+.pcard:hover{transform:translateY(-7px);box-shadow:var(--sh-h)}
+.pthumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:3.8rem;position:relative;overflow:hidden}
+.pt1{background:linear-gradient(135deg,#064e3b,#10b981)}
+.pt2{background:linear-gradient(135deg,#1a1a2e,#6d28d9)}
+.pt3{background:linear-gradient(135deg,#0f3460,#e94560)}
+.pthumb-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.4));opacity:0;transition:opacity .3s}
+.pcard:hover .pthumb-overlay{opacity:1}
+.pbody{padding:1.5rem}
+.pcat{font-size:.68rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.1em;font-family:'JetBrains Mono',monospace;margin-bottom:.42rem}
+.ptitle{font-family:'Space Grotesk',sans-serif;font-size:1.06rem;font-weight:700;color:var(--tx-p);margin-bottom:.6rem}
+.pdesc{font-size:.84rem;color:var(--tx-s);line-height:1.72;margin-bottom:.9rem}
+.ptags{display:flex;flex-wrap:wrap;gap:.32rem}
+.ptag{background:var(--bg-p);color:var(--tx-m);font-size:.68rem;padding:.16rem .52rem;border-radius:5px;border:1px solid var(--brd)}
+
+/* ============================================================
+   GALLERY / CERTIFICATES
+   ============================================================ */
+#certificates{background:var(--bg-s)}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.gitem{aspect-ratio:4/3;border-radius:14px;overflow:hidden;cursor:pointer;position:relative;border:1px solid var(--brd);transition:all .3s}
+.gitem:hover{transform:scale(1.04);box-shadow:var(--sh-h);border-color:rgba(233,69,96,.35)}
+.ginner{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;text-align:center}
+.gico{font-size:2.2rem;margin-bottom:.4rem}
+.gtit{color:#fff;font-size:.76rem;font-weight:700;margin-bottom:.2rem}
+.gsub{color:rgba(255,255,255,.65);font-size:.63rem}
+.gov{position:absolute;inset:0;background:rgba(233,69,96,.88);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s;flex-direction:column;gap:.4rem}
+.gitem:hover .gov{opacity:1}
+.govt{color:#fff;font-weight:700;font-size:.85rem}
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(12px)}
+.lb.open{display:flex}
+.lbc{background:var(--bg-c);border-radius:22px;padding:2.5rem 2rem;max-width:500px;width:92%;text-align:center;position:relative;animation:lbin .3s ease;border:1px solid var(--brd)}
+@keyframes lbin{from{opacity:0;transform:scale(.88) translateY(24px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.lbclose{position:absolute;top:.9rem;right:.9rem;background:var(--bg-p);border:1px solid var(--brd);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;color:var(--tx-m);transition:all .2s;font-family:inherit}
+.lbclose:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.lbnav{display:flex;gap:.6rem;justify-content:center;margin-top:1.3rem}
+.lbnav button{background:var(--bg-p);border:1px solid var(--brd);padding:.45rem 1.2rem;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;color:var(--tx-s);transition:all .2s;font-family:inherit}
+.lbnav button:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.lbico{font-size:3.5rem;margin-bottom:.9rem}
+.lbtit{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:var(--tx-p);margin-bottom:.4rem}
+.lbsub{color:var(--tx-s);font-size:.9rem;margin-bottom:.85rem}
+.lbdesc{font-size:.86rem;color:var(--tx-m);line-height:1.72}
+.lbfoot{margin-top:1.1rem;padding:.6rem 1rem;background:linear-gradient(135deg,rgba(233,69,96,.06),rgba(15,52,96,.06));border:1px solid var(--brd);border-radius:8px;font-size:.76rem;color:var(--tx-m)}
+.lbcount{font-size:.75rem;color:var(--tx-m);margin-top:.7rem;font-family:'JetBrains Mono',monospace}
+
+/* ============================================================
+   SKILLS
+   ============================================================ */
+#skills{background:var(--bg-p)}
+.skwrap{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.skgroup{background:var(--bg-c);border:1px solid var(--brd);border-radius:var(--radius);padding:2rem;transition:all .3s}
+.skgroup:hover{box-shadow:var(--sh-h);border-color:rgba(233,69,96,.22);transform:translateY(-3px)}
+.skhdr{display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem}
+.skgico{font-size:1.75rem}
+.skgtit{font-family:'Space Grotesk',sans-serif;font-size:1.01rem;font-weight:700;color:var(--tx-p)}
+.skitem{margin-bottom:.88rem}
+.sktop{display:flex;justify-content:space-between;margin-bottom:.32rem}
+.sknm{font-size:.86rem;font-weight:500;color:var(--tx-p)}
+.sklvl{font-size:.74rem;color:var(--tx-m);font-family:'JetBrains Mono',monospace}
+.skbar{height:8px;background:var(--brd);border-radius:4px;overflow:hidden}
+.skfill{height:100%;border-radius:4px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1) .35s}
+.sk-ac{background:linear-gradient(90deg,#3b82f6,#60a5fa)}
+.sk-tc{background:linear-gradient(90deg,#10b981,#34d399)}
+.sk-so{background:var(--grad)}
+
+/* ============================================================
+   BLOG
+   ============================================================ */
+#blog{background:var(--bg-s)}
+.blgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.blcard{background:var(--bg-c);border:1px solid var(--brd);border-radius:var(--radius);overflow:hidden;transition:all .3s;display:flex;flex-direction:column}
+.blcard:hover{transform:translateY(-5px);box-shadow:var(--sh-h)}
+.blthumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative;flex-shrink:0}
+.b1{background:linear-gradient(135deg,#1a1a2e,#e94560)}
+.b2{background:linear-gradient(135deg,#0f3460,#1a1a2e)}
+.b3{background:linear-gradient(135deg,#16213e,#ff6b35)}
+.blbody{padding:1.4rem;flex:1;display:flex;flex-direction:column}
+.bltag{font-size:.68rem;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.1em;font-family:'JetBrains Mono',monospace;margin-bottom:.42rem}
+.bltit{font-family:'Space Grotesk',sans-serif;font-size:.97rem;font-weight:700;color:var(--tx-p);margin-bottom:.6rem;line-height:1.4}
+.blexc{font-size:.83rem;color:var(--tx-s);line-height:1.72;margin-bottom:.9rem;flex:1}
+.blmeta{display:flex;align-items:center;justify-content:space-between;font-size:.74rem;color:var(--tx-m)}
+.blrm{color:var(--acc);font-weight:700;cursor:pointer}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+#testimonials{background:var(--grad2);padding:5.5rem 0}
+#testimonials .stitle{color:#fff}
+#testimonials .eyebrow{color:#ffaabb}
+#testimonials .sdesc{color:#a0c4ff}
+.tsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.tscard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:2rem;transition:all .3s}
+.tscard:hover{background:rgba(233,69,96,.1);border-color:rgba(233,69,96,.35);transform:translateY(-5px)}
+.qico{font-size:2.4rem;color:rgba(233,69,96,.5);line-height:1;margin-bottom:.85rem;font-family:Georgia,serif}
+.tstext{font-size:.91rem;color:#c0d8f0;font-style:italic;line-height:1.82;margin-bottom:1.4rem}
+.tsauth{display:flex;align-items:center;gap:.7rem}
+.authav{width:44px;height:44px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.authn{font-weight:700;color:#fff;font-size:.88rem;font-family:'Space Grotesk',sans-serif}
+.authr{font-size:.73rem;color:#7090b0}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+#contact{background:var(--bg-p)}
+.ctwrap{display:grid;grid-template-columns:1fr 1.55fr;gap:3rem;align-items:start}
+.ctinfo h3{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:var(--tx-p);margin-bottom:.85rem}
+.ctinfo p{color:var(--tx-s);line-height:1.82;margin-bottom:1.8rem}
+.ctlinks{display:flex;flex-direction:column;gap:.85rem}
+.ctlink{display:flex;align-items:center;gap:.7rem;transition:all .2s}
+.ctlink:hover .cll{color:var(--acc)}
+.clico{width:44px;height:44px;border-radius:10px;background:var(--bg-s);border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0;transition:all .2s}
+.ctlink:hover .clico{border-color:var(--acc);background:rgba(233,69,96,.06)}
+.cll{font-weight:600;font-size:.86rem;color:var(--tx-p);transition:color .2s}
+.cls{font-size:.74rem;color:var(--tx-m)}
+.socials{display:flex;gap:.6rem;margin-top:1.4rem}
+.socbtn{width:42px;height:42px;border-radius:10px;background:var(--bg-s);border:1px solid var(--brd);display:flex;align-items:center;justify-content:center;font-size:1.05rem;cursor:pointer;transition:all .2s}
+.socbtn:hover{border-color:var(--acc);background:rgba(233,69,96,.06);transform:translateY(-2px)}
+.ctform{background:var(--bg-c);border:1px solid var(--brd);border-radius:var(--radius);padding:2rem;box-shadow:var(--sh)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{display:flex;flex-direction:column;gap:.36rem;margin-bottom:.88rem}
+.fg label{font-size:.79rem;font-weight:600;color:var(--tx-s)}
+.fg input,.fg textarea,.fg select{background:var(--bg-p);border:1.5px solid var(--brd);border-radius:9px;padding:.68rem .95rem;font-size:.88rem;color:var(--tx-p);font-family:'Inter',sans-serif;transition:all .2s;outline:none;-webkit-appearance:none}
+.fg input:focus,.fg textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(233,69,96,.12)}
+.fg textarea{min-height:115px;resize:vertical}
+.fsub{background:var(--grad);color:#fff;border:none;padding:.88rem 2rem;border-radius:9px;font-weight:700;font-size:.9rem;cursor:pointer;width:100%;transition:all .3s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.fsub:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(233,69,96,.4)}
+.fsub:disabled{opacity:.7;cursor:not-allowed;transform:none}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:#1a1a2e;color:#fff;padding:.8rem 1.8rem;border-radius:50px;font-size:.86rem;font-weight:600;z-index:99999;opacity:0;transition:all .35s ease;white-space:nowrap;border:1px solid rgba(233,69,96,.4);box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.success{border-color:rgba(16,185,129,.5);background:#0d2e1a}
+.toast.error{border-color:rgba(239,68,68,.5);background:#2e0d0d}
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+#btt{position:fixed;bottom:2rem;right:2rem;width:46px;height:46px;border-radius:50%;background:var(--grad);border:none;color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 18px rgba(233,69,96,.4);z-index:500;opacity:0;transform:translateY(20px);transition:all .3s;font-family:inherit}
+#btt.show{opacity:1;transform:translateY(0)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:#090912;padding:3rem 0 2rem;border-top:1px solid rgba(255,255,255,.06)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+.flogo{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:.8rem}
+.flogo span{color:#e94560}
+.fabout{font-size:.83rem;color:#506080;line-height:1.7;max-width:280px}
+.fhead{font-size:.78rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;font-family:'JetBrains Mono',monospace}
+.flinks{display:flex;flex-direction:column;gap:.5rem}
+.flinks a{font-size:.83rem;color:#506080;transition:color .2s}
+.flinks a:hover{color:#e94560}
+.fbar{height:1px;background:rgba(255,255,255,.06);margin-bottom:1.5rem}
+.fcopy{text-align:center;font-size:.78rem;color:#385060}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1024px){
+  .hc{gap:2.5rem}
+  .sgrid{grid-template-columns:repeat(2,1fr)}
+  .pgrid,.blgrid{grid-template-columns:repeat(2,1fr)}
+  .tsgrid{grid-template-columns:repeat(2,1fr)}
+  .ggrid{grid-template-columns:repeat(3,1fr)}
+  .vidbox{gap:2.5rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nlinks{display:none!important}
+  .hbg{display:flex}
+  .hc{grid-template-columns:1fr;text-align:center;padding-top:4rem;gap:2.5rem}
+  .hpw{order:-1}
+  .hcard{max-width:290px}
+  .hcta{justify-content:center}
+  .hquote{text-align:left}
+  .agrid,.awrap,.ctwrap,.vidbox{grid-template-columns:1fr}
+  .adetails{grid-template-columns:1fr 1fr}
+  .skwrap{grid-template-columns:1fr}
+  .pgrid,.blgrid,.tsgrid{grid-template-columns:1fr}
+  .ggrid{grid-template-columns:repeat(2,1fr)}
+  .frow{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .sgrid{grid-template-columns:1fr 1fr}
+  .ggrid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ======= CUSTOM CURSOR ======= -->
+<div class="cur" id="curDot" style="position:fixed;z-index:99999;pointer-events:none">
+  <div class="cur-dot" id="cd"></div>
+</div>
+<div class="cur" id="curRing" style="position:fixed;z-index:99998;pointer-events:none">
+  <div class="cur-ring" id="cr"></div>
+</div>
+
+<!-- ======= LOADING SCREEN ======= -->
+<div id="loader">
+  <div class="ld-logo">Aarav<span>.</span></div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+  <div class="ld-text">Loading portfolio...</div>
+</div>
+
+<!-- ======= SCROLL PROGRESS ======= -->
+<div id="prog"></div>
+
+<!-- ======= BACK TO TOP ======= -->
+<button id="btt" title="Back to top">↑</button>
+
+<!-- ======= TOAST ======= -->
+<div class="toast" id="toast"></div>
+
+<!-- ======= OVERLAY ======= -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<!-- ======= MOBILE DRAWER ======= -->
+<div class="drawer" id="drawer">
+  <a href="#about" onclick="closeDrawer()">👤 About Me</a>
+  <a href="#academics" onclick="closeDrawer()">📊 Academics</a>
+  <a href="#clubs" onclick="closeDrawer()">🏫 Clubs</a>
+  <a href="#achievements" onclick="closeDrawer()">🏆 Achievements</a>
+  <a href="#video-intro" onclick="closeDrawer()">🎥 Video Intro</a>
+  <a href="#projects" onclick="closeDrawer()">💻 Projects</a>
+  <a href="#certificates" onclick="closeDrawer()">📜 Certificates</a>
+  <a href="#skills" onclick="closeDrawer()">🧠 Skills</a>
+  <a href="#blog" onclick="closeDrawer()">✍️ Blog</a>
+  <a href="#contact" onclick="closeDrawer()">📩 Contact</a>
+  <hr style="border-color:var(--brd);margin:.5rem 0">
+  <a href="#" onclick="closeDrawer();dlResumeFn()" style="color:var(--acc)">📄 Download Resume</a>
+</div>
+
+<!-- ======= NAVIGATION ======= -->
+<nav id="nav">
+  <div class="ni">
+    <a href="#hero" class="nlogo">Aarav<span>.</span></a>
+    <ul class="nlinks" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#academics">Academics</a></li>
+      <li><a href="#clubs">Clubs</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#video-intro">🎥 Video</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certs</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nright">
+      <button class="dtog" id="dtog">🌙</button>
+      <button class="hbg" id="hbg" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ======= HERO ======= -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hc">
+    <div>
+      <div class="hbadge">🚀 GEMMA Club Member &nbsp;·&nbsp; Delhi, India</div>
+      <h1 class="hname">Hi, I'm<br><span class="hl">Aarav Sharma</span></h1>
+      <p class="htype">I'm a <span id="typewriter"></span><span class="tw-cursor" style="color:#e94560;font-weight:300;animation:twblink 0.8s ease infinite">|</span></p>
+      <p class="hschool">📍 Sunrise International School &nbsp;·&nbsp; Grade 8</p>
+      <blockquote class="hquote">
+        "I am passionate about mathematics, coding, public speaking, and scientific innovation. Through GEMMA Clubs, I continuously develop my skills and participate in national and international competitions."
+      </blockquote>
+      <div class="hcta">
+        <a href="#projects" class="btn-p">🔭 Explore My Work</a>
+        <a href="#" class="btn-o" id="dlResume" onclick="dlResumeFn();return false">📄 Download Resume</a>
+      </div>
+    </div>
+    <div class="hpw">
+      <div class="hcard">
+        <div class="havatar">
+          🧑‍🚀
+          <div class="status-dot" title="Available for opportunities"></div>
+        </div>
+        <div class="hcn">Aarav Sharma</div>
+        <div class="hcd">Grade 8 · Sunrise International School</div>
+        <div class="hcd" style="color:#6080a0">Delhi, India · Born: March 15, 2011</div>
+        <div class="htags">
+          <span class="htag">🔢 Maths</span>
+          <span class="htag">💻 Coding</span>
+          <span class="htag">🤖 Robotics</span>
+          <span class="htag">🎤 Speaking</span>
+          <span class="htag">♟️ Chess</span>
+        </div>
+        <div class="hmstats">
+          <div class="hmstat"><div class="hmnum">5</div><div class="hmlbl">Clubs</div></div>
+          <div class="hmstat"><div class="hmnum">🥇3</div><div class="hmlbl">Medals</div></div>
+          <div class="hmstat"><div class="hmnum">92%</div><div class="hmlbl">GPA</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TICKER ======= -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span class="tick-item">🥇 International Abacus Olympiad — Gold Medal</span>
+    <span class="tick-item">🥈 International Essay Writing — Silver Medal</span>
+    <span class="tick-item">🥉 Student Speaker Competition — Bronze Medal</span>
+    <span class="tick-item">🌟 Young Scientist Award — Top 20 Finalist</span>
+    <span class="tick-item">🏆 School Innovation Award — Winner</span>
+    <span class="tick-item">📊 Class Rank — 3rd / 120 Students</span>
+    <span class="tick-item">💻 5 Scratch Projects Built</span>
+    <span class="tick-item">🔬 Smart Irrigation System — ISRO Panel Finalist</span>
+    <!-- duplicate for seamless loop -->
+    <span class="tick-item">🥇 International Abacus Olympiad — Gold Medal</span>
+    <span class="tick-item">🥈 International Essay Writing — Silver Medal</span>
+    <span class="tick-item">🥉 Student Speaker Competition — Bronze Medal</span>
+    <span class="tick-item">🌟 Young Scientist Award — Top 20 Finalist</span>
+    <span class="tick-item">🏆 School Innovation Award — Winner</span>
+    <span class="tick-item">📊 Class Rank — 3rd / 120 Students</span>
+    <span class="tick-item">💻 5 Scratch Projects Built</span>
+    <span class="tick-item">🔬 Smart Irrigation System — ISRO Panel Finalist</span>
+  </div>
+</div>
+
+<!-- ======= ABOUT ======= -->
+<section id="about">
+  <div class="container">
+    <div class="shdr">
+      <div class="eyebrow">// About Me</div>
+      <h2 class="stitle">Know Me Better</h2>
+    </div>
+    <div class="agrid">
+      <div class="adetails fi-l">
+        <div class="dcard"><div class="dico">👤</div><div class="dlbl">Full Name</div><div class="dval">Aarav Sharma</div></div>
+        <div class="dcard"><div class="dico">🎂</div><div class="dlbl">Date of Birth</div><div class="dval">March 15, 2011</div></div>
+        <div class="dcard"><div class="dico">🎓</div><div class="dlbl">Grade / Class</div><div class="dval">Grade 8 — Section A</div></div>
+        <div class="dcard"><div class="dico">🏫</div><div class="dlbl">School</div><div class="dval">Sunrise International School</div></div>
+        <div class="dcard"><div class="dico">📍</div><div class="dlbl">City / Country</div><div class="dval">Delhi, India 🇮🇳</div></div>
+        <div class="dcard" style="grid-column:span 2"><div class="dico">🚀</div><div class="dlbl">Career Aspiration</div><div class="dval">Aerospace Engineer · ISRO Scientist · Space Innovator</div></div>
+      </div>
+      <div class="atext fi-r">
+        <h3>Future Aerospace Engineer &amp; GEMMA Club Leader</h3>
+        <p>I'm Aarav Sharma, a Grade 8 student at Sunrise International School, Delhi. My love for space science started when I first read about ISRO's Mars Orbiter Mission — the idea that an Indian spacecraft could reach another planet ignited a fire in me that has never gone out.</p>
+        <p>Through GEMMA Clubs, I've grown as a leader, problem-solver, and innovator. Competing internationally has taught me that every failure is a stepping stone to bigger breakthroughs. I'm not just a student — I'm a builder, a speaker, and a dreamer.</p>
+        <p>My goal is to one day design spacecraft that takes humans to Mars. Until then, I'm building the skills, one project at a time.</p>
+        <div style="margin-top:1.2rem">
+          <div style="font-size:.77rem;font-weight:700;color:var(--tx-m);margin-bottom:.65rem;text-transform:uppercase;letter-spacing:.06em">Hobbies &amp; Interests</div>
+          <div class="ilist">
+            <span class="itag">🔢 Mathematics</span>
+            <span class="itag">💻 Coding</span>
+            <span class="itag">🤖 Robotics</span>
+            <span class="itag">🎤 Public Speaking</span>
+            <span class="itag">♟️ Chess</span>
+            <span class="itag">🔭 Space Science</span>
+            <span class="itag">🎨 Painting</span>
+            <span class="itag">📚 Reading</span>
+            <span class="itag">🌱 Environment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= STATS ======= -->
+<section id="stats">
+  <div class="container">
+    <div class="sgrid">
+      <div class="scard fi">
+        <div class="sico">🏆</div>
+        <div class="snum"><span class="ctr" data-t="8">0</span></div>
+        <div class="slbl">International Awards</div>
+      </div>
+      <div class="scard fi">
+        <div class="sico">🏫</div>
+        <div class="snum"><span class="ctr" data-t="5">0</span></div>
+        <div class="slbl">GEMMA Clubs Joined</div>
+      </div>
+      <div class="scard fi">
+        <div class="sico">💻</div>
+        <div class="snum"><span class="ctr" data-t="12">0</span></div>
+        <div class="slbl">Projects Completed</div>
+      </div>
+      <div class="scard fi">
+        <div class="sico">📊</div>
+        <div class="snum"><span class="ctr" data-t="92">0</span><span style="font-size:1.5rem">%</span></div>
+        <div class="slbl">Academic Score</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ACADEMICS ======= -->
+<section id="academics">
+  <div class="container">
+    <div class="shdr fi">
+      <div class="eyebrow">// Academics</div>
+      <h2 class="stitle">Academic Performance</h2>
+      <p class="sdesc">Consistently excelling across all subjects with a special focus on STEM and Computer Science.</p>
+    </div>
+    <div class="awrap">
+      <div class="gtable fi-l">
+        <table>
+          <thead><tr><th>Subject</th><th>Grade</th><th>Score</th></tr></thead>
+          <tbody>
+            <tr><td>Mathematics</td><td><span class="gbadge ap">A+</span></td><td style="color:#10b981;font-weight:700">98%</td></tr>
+            <tr><td>Science</td><td><span class="gbadge a">A</span></td><td style="color:#3b82f6;font-weight:700">94%</td></tr>
+            <tr><td>English</td><td><span class="gbadge a">A</span></td><td style="color:#3b82f6;font-weight:700">91%</td></tr>
+            <tr><td>Computer Science</td><td><span class="gbadge ap">A+</span></td><td style="color:#10b981;font-weight:700">97%</td></tr>
+            <tr><td>Social Studies</td><td><span class="gbadge bp">B+</span></td><td style="color:#f59e0b;font-weight:700">86%</td></tr>
+          </tbody>
+        </table>
+        <div class="overall"><span>Overall Percentage</span><span>92% — Outstanding 🏅</span></div>
+      </div>
+      <div class="fi-r">
+        <div class="pchart">
+          <h3>Subject-wise Performance</h3>
+          <div class="pitem"><div class="phdr"><span class="pname">Mathematics</span><span class="ppct">98%</span></div><div class="pbar"><div class="pfill" data-w="98"></div></div></div>
+          <div class="pitem"><div class="phdr"><span class="pname">Computer Science</span><span class="ppct">97%</span></div><div class="pbar"><div class="pfill" data-w="97"></div></div></div>
+          <div class="pitem"><div class="phdr"><span class="pname">Science</span><span class="ppct">94%</span></div><div class="pbar"><div class="pfill" data-w="94"></div></div></div>
+          <div class="pitem"><div class="phdr"><span class="pname">English</span><span class="ppct">91%</span></div><div class="pbar"><div class="pfill" data-w="91"></div></div></div>
+          <div class="pitem"><div class="phdr"><span class="pname">Social Studies</span><span class="ppct">86%</span></div><div class="pbar"><div class="pfill" data-w="86"></div></div></div>
+        </div>
+        <div class="rank-box">
+          <div class="rlbl">Class Rank</div>
+          <div class="rval">🥇 Rank 3 / 120 Students</div>
+          <div class="rsub">Top 3% of class · Academic Excellence Award 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CLUBS ======= -->
+<section id="clubs">
+  <div class="container">
+    <div class="shdr fi">
+      <div class="eyebrow">// Extracurricular</div>
+      <h2 class="stitle">GEMMA Club Participation</h2>
+      <p class="sdesc">Active member of 5 GEMMA Clubs, contributing to competitions, mentoring juniors, and leading initiatives.</p>
+    </div>
+    <div class="cgrid">
+      <div class="cclub fi"><div class="clubi">🧮</div><div class="cname">Abacus Club</div><div class="cdetails"><div class="cdet">2 years of active participation</div><div class="cdet">State-level finalist champion</div><div class="cdet">Trains junior members weekly</div><div class="cdet">Mental math speed record holder</div></div></div>
+      <div class="cclub fi"><div class="clubi">➕</div><div class="cname">Mathematics Club</div><div class="cdetails"><div class="cdet">Club Secretary (2023–24)</div><div class="cdet">Organized 3 inter-school events</div><div class="cdet">National Math Olympiad qualifier</div><div class="cdet">Peer tutoring program lead</div></div></div>
+      <div class="cclub fi"><div class="clubi">💻</div><div class="cname">Coding Club</div><div class="cdetails"><div class="cdet">Built 5+ Scratch projects</div><div class="cdet">Participated in hackathons</div><div class="cdet">HTML &amp; CSS workshop leader</div><div class="cdet">Arduino IoT project head</div></div></div>
+      <div class="cclub fi"><div class="clubi">🎤</div><div class="cname">Public Speaking Club</div><div class="cdetails"><div class="cdet">International Bronze Medal winner</div><div class="cdet">School debate team captain</div><div class="cdet">Hosts all school assemblies</div><div class="cdet">TEDx Youth event organizer</div></div></div>
+      <div class="cclub fi"><div class="clubi">🔬</div><div class="cname">Science Club</div><div class="cdetails"><div class="cdet">Young Scientist Award Top 20</div><div class="cdet">Smart Irrigation System builder</div><div class="cdet">Climate change awareness drive</div><div class="cdet">Monthly lab experiment leader</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ACHIEVEMENTS ======= -->
+<section id="achievements">
+  <div class="container">
+    <div class="shdr fi">
+      <div class="eyebrow">// Achievements</div>
+      <h2 class="stitle">Competition Achievements</h2>
+      <p class="sdesc">A growing record of excellence across national and international competitive platforms.</p>
+    </div>
+    <div class="tl">
+      <div class="titem">
+        <div class="tdot" style="background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.25)"></div>
+        <div class="tcard">
+          <div class="tmedal tm-gold">🥇 Gold Medal</div>
+          <div class="tevent">International Abacus Olympiad</div>
+          <div class="tdesc">Competed against 500+ students from 25 countries. Secured 1st place in the Advanced Mental Math category with a perfect score in the final round. Proudly represented India on the global stage.</div>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="tdot" style="background:#a855f7;box-shadow:0 0 0 4px rgba(168,85,247,.25)"></div>
+        <div class="tcard">
+          <div class="tmedal tm-silver">🥈 Silver Medal</div>
+          <div class="tevent">International Essay Writing Competition</div>
+          <div class="tdesc">Wrote a compelling essay on "Technology and Climate Change" earning a Silver Medal among entries from 40 countries. The essay was published in the GEMMA International Digest.</div>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="tdot" style="background:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.25)"></div>
+        <div class="tcard">
+          <div class="tmedal tm-blue">🌟 Top 20 Finalist</div>
+          <div class="tevent">Young Scientist Award</div>
+          <div class="tdesc">Selected among Top 20 finalists for the Smart Irrigation System project. Presented before a panel of ISRO scientists and engineering faculty. Received recognition for innovative thinking.</div>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="tdot" style="background:#fb923c;box-shadow:0 0 0 4px rgba(251,146,60,.25)"></div>
+        <div class="tcard">
+          <div class="tmedal tm-bronze">🥉 Bronze Medal</div>
+          <div class="tevent">International Student Speaker Competition</div>
+          <div class="tdesc">Delivered a persuasive speech on "AI and Education" at the international level. Secured Bronze Medal among 300+ participants from 50 nations and received a standing ovation.</div>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="tdot" style="background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.25)"></div>
+        <div class="tcard">
+          <div class="tmedal tm-green">🏆 Award Winner</div>
+          <div class="tevent">School Innovation Award</div>
+          <div class="tdesc">Won the prestigious School Innovation Award for the Smart Irrigation System. Featured in the district-level science exhibition and covered by local media outlets.</div>
+        </div>
+      </div>
+      <div class="titem">
+        <div class="tdot" style="background:#9ca3af;box-shadow:0 0 0 4px rgba(156,163,175,.25)"></div>
+        <div class="tcard">
+          <div class="tmedal tm-gray">🎨 Global Showcase</div>
+          <div class="tevent">International Painting Olympics</div>
+          <div class="tdesc">Space-exploration themed artwork selected for the International Painting Olympics global showcase, displayed simultaneously in 12 countries across Asia and Europe.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= VIDEO INTRO (BONUS) ======= -->
+<section id="video-intro">
+  <div class="container">
+    <div class="shdr fi">
+      <div class="eyebrow">// Video Introduction</div>
+      <h2 class="stitle">Meet Aarav in Person</h2>
+    </div>
+    <div class="vidbox">
+      <div class="vid-left fi-l">
+        <h3>A Minute With Aarav — The Story Behind the Journey</h3>
+        <p>Watch Aarav talk about his passion for aerospace engineering, his GEMMA Club journey, and what drives him to compete and build at the international level.</p>
+        <p style="color:var(--tx-m);font-size:.88rem">In this short introduction video, Aarav walks you through his achievements, his projects, and his vision for the future — in his own words.</p>
+        <div class="vid-feats">
+          <div class="vfeat"><div class="vfeat-ico">🎯</div><span>Personal story and motivation behind joining GEMMA Clubs</span></div>
+          <div class="vfeat"><div class="vfeat-ico">🔬</div><span>Behind the scenes of the Smart Irrigation System project</span></div>
+          <div class="vfeat"><div class="vfeat-ico">🌍</div><span>Reflections on competing at international competitions</span></div>
+          <div class="vfeat"><div class="vfeat-ico">🚀</div><span>Future goals — Aerospace Engineering &amp; ISRO</span></div>
+        </div>
+      </div>
+      <div class="fi-r">
+        <div class="vid-wrap">
+          <div class="vid-badge">🔴 BONUS FEATURE</div>
+          <div class="vid-placeholder">
+            <div class="vid-play" onclick="showToast('▶️ Video will be embedded on the live WordPress site!','success')">
+              <div class="vid-play-ico">▶</div>
+            </div>
+            <div class="vid-title">Aarav Sharma — Student Introduction Video</div>
+            <div class="vid-sub">3:45 min · GEMMA Club Portfolio · 2025</div>
+            <div style="margin-top:1rem;padding:.6rem 1.2rem;background:rgba(255,255,255,.08);border-radius:8px;font-size:.74rem;color:#a0c4ff;max-width:300px">
+              💡 Embed your YouTube/Vimeo link in the WordPress video block for the live site. This placeholder demonstrates the feature layout.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= PROJECTS ======= -->
+<section id="projects">
+  <div class="container">
+    <div class="shdr fi">
+      <div class="eyebrow">// Projects</div>
+      <h2 class="stitle">Project Showcase</h2>
+      <p class="sdesc">Hands-on projects demonstrating technical skills, creative thinking, and real-world impact.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard fi">
+        <div class="pthumb pt1"><div class="pthumb-overlay"></div>💧</div>
+        <div class="pbody">
+          <div class="pcat">Science · Innovation · IoT</div>
+          <div class="ptitle">Smart Irrigation System</div>
+          <div class="pdesc">An automated irrigation system using soil moisture sensors and an Arduino microcontroller to optimize water usage in agricultural fields. Reduces water waste by up to 40% while keeping crops at peak health. Won the School Innovation Award and was presented to ISRO scientists.</div>
+          <div class="ptags"><span class="ptag">Arduino</span><span class="ptag">Sensors</span><span class="ptag">IoT</span><span class="ptag">🏆 Award Winner</span></div>
+        </div>
+      </div>
+      <div class="pcard fi">
+        <div class="pthumb pt2"><div class="pthumb-overlay"></div>🎮</div>
+        <div class="pbody">
+          <div class="pcat">Coding · Game Design</div>
+          <div class="ptitle">Scratch Game: Temple Adventure</div>
+          <div class="pdesc">A multi-level adventure game set in an ancient temple, built entirely in Scratch. Features 5 progressive levels, a real-time scoring system, power-ups, enemy characters, and original pixel art. Over 200+ plays on the Scratch community platform.</div>
+          <div class="ptags"><span class="ptag">Scratch</span><span class="ptag">Game Design</span><span class="ptag">Pixel Art</span><span class="ptag">5 Levels</span></div>
+        </div>
+      </div>
+      <div class="pcard fi">
+        <div class="pthumb pt3"><div class="pthumb-overlay"></div>🌍</div>
+        <div class="pbody">
+          <div class="pcat">Web Development · Education</div>
+          <div class="ptitle">Climate Change Awareness Website</div>
+          <div class="pdesc">A fully responsive educational website built with HTML &amp; CSS to raise awareness about climate change. Includes interactive infographics, data visualizations, a carbon footprint calculator, and actionable student tips. Showcased at the district science fair.</div>
+          <div class="ptags"><span class="ptag">HTML</span><span class="ptag">CSS</span><span class="ptag">Canva</span><span class="ptag">Responsive</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CERTIFICATES ======= -->
+<section id="certificates">
+  <div class="container">
+    <div class="shdr fi">
+      <div class="eyebrow">// Gallery</div>
+      <h2 class="stitle">Certificates &amp; Awards</h2>
+      <p class="sdesc">Click any certificate to view full details. Every item here represents hours of preparation and dedication.</p>
+    </div>
+    <div class="ggrid">
+      <div class="gitem fi" onclick="openLb(0)">
+        <div class="ginner" style="background:linear-gradient(135deg,#b45309,#f59e0b)"><div class="gico">🥇</div><div class="gtit">Gold Medal</div><div class="gsub">International Abacus Olympiad</div></div>
+        <div class="gov"><div>👁️</div><div class="govt">View Details</div></div>
+      </div>
+      <div class="gitem fi" onclick="openLb(1)">
+        <div class="ginner" style="background:linear-gradient(135deg,#4b5563,#9ca3af)"><div class="gico">🥈</div><div class="gtit">Silver Medal</div><div class="gsub">Essay Writing Competition</div></div>
+        <div class="gov"><div>👁️</div><div class="govt">View Details</div></div>
+      </div>
+      <div class="gitem fi" onclick="openLb(2)">
+        <div class="ginner" style="background:linear-gradient(135deg,#78350f,#d97706)"><div class="gico">🥉</div><div class="gtit">Bronze Medal</div><div class="gsub">Student Speaker Competition</div></div>
+        <div class="gov"><div>👁️</div><div class="govt">View Details</div></div>
+      </div>
+      <div class="gitem fi" onclick="openLb(3)">
+        <div class="ginner" style="background:linear-gradient(135deg,#1e3a5f,#1a1a2e)"><div class="gico">🔬</div><div class="gtit">Top 20 Finalist</div><div class="gsub">Young Scientist Award</div></div>
+        <div class="gov"><div>👁️</div><div class="govt">View Details</div></div>
+      </div>
+      <div class="gitem fi" onclick="openLb(4)">
+        <div class="ginner" style="background:linear-gradient(135deg,#064e3b,#10b981)"><div class="gico">🏆</div><div class="gtit">Innovation Award</div><div class="gsub">School Level · 2024</div></div>
+        <div class="gov"><div>👁️</div><div class="govt">View Details</div></div>
+      </div>
+      <div class="gitem fi" onclick="openLb(5)">
+        <div class="ginner" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)"><div class="gico">🎨</div><div class="gtit">Global Showcase</div><div class="gsub">International Painting Olympics</div></div>
+        <div class="gov"><div>👁️</div><div class="govt">View Details</div></div>
+      </div>
+      <div class="gitem fi" onclick="openLb(6)">
+        <div class="ginner" style="background:linear-gradient(135deg,#9d1344,#e94560)"><div class="gico">📜</div><div class="gtit">State Finalist</div><div class="gsub">National Abacus Championship</div></div>
+        <div class="gov"><div>👁️</div><div class="govt">View Details</div></div>
+      </div>
+      <div class="gitem fi" onclick="openLb(7)">
+        <div class="ginner" style="background:linear-gradient(135deg,#1e3a5f,#2563eb)"><div class="gico">⭐</div><div class="gtit">Excellence Award</div><div class="gsub">Academic · 2024</div></div>
+        <div class="gov"><div>👁️</div><div class="govt">View Details</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lb" id="lb" onclick="lbBgClose(event)">
+  <div class="lbc">
+    <button class="lbclose" onclick="closeLb()">✕</button>
+    <div class="lbico" id="lbico">🥇</div>
+    <div class="lbtit" id="lbtit"></div>
+    <div class="lbsub" id="lbsub"></div>
+    <hr style="border-color:var(--brd);margin:.75rem 0">
+    <div class="lbdesc" id="lbdesc"></div>
+    <div class="lbfoot">📌 Certificate issued by GEMMA International Academy · Verified &amp; Authenticated</div>
+    <div class="lbnav">
+      <button onclick="lbNav(-1)">← Previous</button>
+      <button onclick="lbNav(1)">Next →</button>
+    </div>
+    <div class="lbcount" id="lbcount">1 / 8</div>
+  </div>
+</div>
+
+<!-- ======= SKILLS ======= -->
+<section id="skills">
+  <div class="container">
+    <div class="shdr fi">
+      <div class="eyebrow">// Capabilities</div>
+      <h2 class="stitle">Skills &amp; Expertise</h2>
+      <p class="sdesc">A balanced portfolio of academic, technical, and interpersonal skills built over years of practice.</p>
+    </div>
+    <div class="skwrap">
+      <div class="skgroup fi">
+        <div class="skhdr"><span class="skgico">📐</span><span class="skgtit">Academic Skills</span></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Mental Math</span><span class="sklvl">Expert</span></div><div class="skbar"><div class="skfill sk-ac" data-w="95"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Logical Reasoning</span><span class="sklvl">Advanced</span></div><div class="skbar"><div class="skfill sk-ac" data-w="90"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Problem Solving</span><span class="sklvl">Advanced</span></div><div class="skbar"><div class="skfill sk-ac" data-w="88"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Scientific Analysis</span><span class="sklvl">Intermediate</span></div><div class="skbar"><div class="skfill sk-ac" data-w="80"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Essay Writing</span><span class="sklvl">Advanced</span></div><div class="skbar"><div class="skfill sk-ac" data-w="85"></div></div></div>
+      </div>
+      <div class="skgroup fi">
+        <div class="skhdr"><span class="skgico">💻</span><span class="skgtit">Technical Skills</span></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Scratch Programming</span><span class="sklvl">Expert</span></div><div class="skbar"><div class="skfill sk-tc" data-w="92"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">HTML &amp; CSS</span><span class="sklvl">Intermediate</span></div><div class="skbar"><div class="skfill sk-tc" data-w="75"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Arduino / IoT</span><span class="sklvl">Beginner+</span></div><div class="skbar"><div class="skfill sk-tc" data-w="65"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Canva Design</span><span class="sklvl">Advanced</span></div><div class="skbar"><div class="skfill sk-tc" data-w="88"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">PowerPoint</span><span class="sklvl">Expert</span></div><div class="skbar"><div class="skfill sk-tc" data-w="93"></div></div></div>
+      </div>
+      <div class="skgroup fi">
+        <div class="skhdr"><span class="skgico">🧠</span><span class="skgtit">Soft Skills</span></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Public Speaking</span><span class="sklvl">Advanced</span></div><div class="skbar"><div class="skfill sk-so" data-w="90"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Leadership</span><span class="sklvl">Advanced</span></div><div class="skbar"><div class="skfill sk-so" data-w="87"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Teamwork</span><span class="sklvl">Expert</span></div><div class="skbar"><div class="skfill sk-so" data-w="92"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Creativity</span><span class="sklvl">Advanced</span></div><div class="skbar"><div class="skfill sk-so" data-w="85"></div></div></div>
+        <div class="skitem"><div class="sktop"><span class="sknm">Time Management</span><span class="sklvl">Intermediate</span></div><div class="skbar"><div class="skfill sk-so" data-w="78"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= BLOG ======= -->
+<section id="blog">
+  <div class="container">
+    <div class="shdr fi">
+      <div class="eyebrow">// Blog</div>
+      <h2 class="stitle">Student Blog</h2>
+      <p class="sdesc">Sharing learnings, competition experiences, and perspectives on the future of education and technology.</p>
+    </div>
+    <div class="blgrid">
+      <div class="blcard fi">
+        <div class="blthumb b1">🧮</div>
+        <div class="blbody">
+          <div class="bltag">Mental Math · Abacus · Self-Growth</div>
+          <div class="bltit">How Abacus Completely Transformed My Mental Math Skills</div>
+          <div class="blexc">When I first joined the Abacus Club two years ago, I could barely multiply three-digit numbers mentally. Today, I can compute complex arithmetic faster than a calculator. Here's the step-by-step journey that rewired my brain...</div>
+          <div class="blmeta"><span>📅 Jan 15, 2025 · 5 min read</span><span class="blrm">Read More →</span></div>
+        </div>
+      </div>
+      <div class="blcard fi">
+        <div class="blthumb b2">🎤</div>
+        <div class="blbody">
+          <div class="bltag">Competition · Public Speaking · International</div>
+          <div class="bltit">My Experience at the International Student Speaker Competition</div>
+          <div class="blexc">Standing on a stage in front of 300 students from 50 countries was the most nerve-wracking moment of my life. But the moment I finished my speech on "AI and Education," every practice hour felt worth it...</div>
+          <div class="blmeta"><span>📅 Mar 8, 2025 · 6 min read</span><span class="blrm">Read More →</span></div>
+        </div>
+      </div>
+      <div class="blcard fi">
+        <div class="blthumb b3">🚀</div>
+        <div class="blbody">
+          <div class="bltag">Technology · Future Careers · Coding</div>
+          <div class="bltit">Why Coding is the Most Important Skill for Future Careers</div>
+          <div class="blexc">By 2030, over 70% of jobs will need digital literacy. As a student who has built games in Scratch, websites in HTML, and sensors in Arduino — I believe coding is not just a skill, it's a superpower for life...</div>
+          <div class="blmeta"><span>📅 Apr 22, 2025 · 7 min read</span><span class="blrm">Read More →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TESTIMONIALS ======= -->
+<section id="testimonials">
+  <div class="container">
+    <div class="shdr fi">
+      <div class="eyebrow">// Testimonials</div>
+      <h2 class="stitle">What People Say</h2>
+      <p class="sdesc">Words from the teachers, parents, and mentors who have shaped and witnessed my journey firsthand.</p>
+    </div>
+    <div class="tsgrid">
+      <div class="tscard fi">
+        <div class="qico">"</div>
+        <div class="tstext">Aarav consistently demonstrates curiosity, discipline, and leadership in every activity. His ability to grasp complex concepts and then help peers understand them makes him truly exceptional. He is destined for great things in STEM.</div>
+        <div class="tsauth"><div class="authav">👨‍🏫</div><div><div class="authn">Mr. Rajesh Kumar</div><div class="authr">Mathematics Teacher · Sunrise International School</div></div></div>
+      </div>
+      <div class="tscard fi">
+        <div class="qico">"</div>
+        <div class="tstext">The GEMMA Clubs have significantly improved Aarav's confidence and problem-solving abilities. Watching him represent our school at international competitions and come back with medals fills us with immense pride every time.</div>
+        <div class="tsauth"><div class="authav">👨‍👩‍👦</div><div><div class="authn">Mr. &amp; Mrs. Sharma</div><div class="authr">Parents of Aarav Sharma</div></div></div>
+      </div>
+      <div class="tscard fi">
+        <div class="qico">"</div>
+        <div class="tstext">As Aarav's GEMMA Club Coordinator, I can confidently say he is among the most dedicated students I've worked with. His Smart Irrigation project showed remarkable engineering intuition for someone his age. A true innovator.</div>
+        <div class="tsauth"><div class="authav">👩‍💼</div><div><div class="authn">Ms. Priya Mehta</div><div class="authr">GEMMA Club Coordinator · Certified Educator</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CONTACT ======= -->
+<section id="contact">
+  <div class="container">
+    <div class="shdr fi">
+      <div class="eyebrow">// Contact</div>
+      <h2 class="stitle">Get In Touch</h2>
+      <p class="sdesc">Have a question, collaboration idea, or just want to say hello? I'd love to connect!</p>
+    </div>
+    <div class="ctwrap">
+      <div class="ctinfo fi-l">
+        <h3>Let's Connect!</h3>
+        <p>Whether you're a fellow student, educator, competition organizer, or someone who loves math and space — feel free to reach out. I'm always open to new challenges, collaborations, and learning opportunities.</p>
+        <div class="ctlinks">
+          <a href="mailto:aarav.sharma@example.com" class="ctlink">
+            <div class="clico">📧</div>
+            <div><div class="cll">Email</div><div class="cls">aarav.sharma@example.com</div></div>
+          </a>
+          <a href="#" class="ctlink">
+            <div class="clico">💼</div>
+            <div><div class="cll">LinkedIn</div><div class="cls">linkedin.com/in/aarav-sharma-student</div></div>
+          </a>
+          <a href="#" class="ctlink">
+            <div class="clico">📍</div>
+            <div><div class="cll">Location</div><div class="cls">Delhi, India 🇮🇳</div></div>
+          </a>
+        </div>
+        <div class="socials">
+          <a href="#" class="socbtn" title="LinkedIn">💼</a>
+          <a href="#" class="socbtn" title="Instagram">📸</a>
+          <a href="#" class="socbtn" title="Twitter/X">𝕏</a>
+          <a href="#" class="socbtn" title="YouTube">▶️</a>
+          <a href="#" class="socbtn" title="GitHub">⌨️</a>
+        </div>
+      </div>
+      <div class="ctform fi-r">
+        <div class="frow">
+          <div class="fg"><label>First Name</label><input type="text" id="fname" placeholder="John"></div>
+          <div class="fg"><label>Last Name</label><input type="text" id="lname" placeholder="Doe"></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" id="femail" placeholder="john@example.com"></div>
+        <div class="fg"><label>Subject</label><input type="text" id="fsub" placeholder="Collaboration / Competition / General Inquiry"></div>
+        <div class="fg"><label>Message</label><textarea id="fmsg" placeholder="Write your message here..."></textarea></div>
+        <button class="fsub" id="fsubBtn" onclick="sendMsg()">🚀 Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="flogo">Aarav<span>.</span>Sharma</div>
+        <div class="fabout">Grade 8 student, GEMMA Club member, and future Aerospace Engineer from Delhi, India. Building skills one project at a time. 🚀</div>
+      </div>
+      <div>
+        <div class="fhead">Quick Links</div>
+        <div class="flinks">
+          <a href="#about">About Me</a>
+          <a href="#academics">Academics</a>
+          <a href="#clubs">GEMMA Clubs</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#projects">Projects</a>
+        </div>
+      </div>
+      <div>
+        <div class="fhead">More</div>
+        <div class="flinks">
+          <a href="#certificates">Certificates</a>
+          <a href="#skills">Skills</a>
+          <a href="#blog">Blog</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="fbar"></div>
+    <div class="fcopy">Built with 💻 HTML, CSS &amp; JavaScript · Designed for GEMMA Club Portfolio Assignment · © 2025 Aarav Sharma · Delhi, India 🇮🇳</div>
+  </div>
+</footer>
+
+<!-- ======= JAVASCRIPT ======= -->
+<script>
+/* ---- THEME ---- */
+const html = document.documentElement;
+const dtog = document.getElementById('dtog');
+function setTheme(t) {
+  html.setAttribute('data-theme', t);
+  dtog.textContent = t === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('theme', t);
+}
+setTheme(localStorage.getItem('theme') || 'light');
+dtog.addEventListener('click', () => setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+/* ---- LOADER ---- */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('out');
+    setTimeout(() => document.getElementById('loader').style.display = 'none', 650);
+  }, 1800);
+});
+
+/* ---- CURSOR ---- */
+const cd = document.getElementById('cd');
+const cr = document.getElementById('cr');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  rx += (mx - rx) * 0.18;
+  ry += (my - ry) * 0.18;
+  if (cd) { cd.style.left = mx + 'px'; cd.style.top = my + 'px'; }
+  if (cr) { cr.style.left = rx + 'px'; cr.style.top = ry + 'px'; }
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a,button,.gitem,.pcard,.blcard,.cclub,.scard').forEach(el => {
+  el.addEventListener('mouseenter', () => cr && cr.querySelector('.cur-ring').classList.add('expand'));
+  el.addEventListener('mouseleave', () => cr && cr.querySelector('.cur-ring').classList.remove('expand'));
+});
+
+/* ---- HAMBURGER / DRAWER ---- */
+const hbg = document.getElementById('hbg');
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+function closeDrawer() { hbg.classList.remove('open'); drawer.classList.remove('open'); overlay.classList.remove('show'); }
+hbg.addEventListener('click', () => {
+  hbg.classList.toggle('open');
+  drawer.classList.toggle('open');
+  overlay.classList.toggle('show');
+});
+
+/* ---- SCROLL: PROGRESS + NAV + BTT ---- */
+const prog = document.getElementById('prog');
+const btt = document.getElementById('btt');
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  prog.style.width = pct + '%';
+  btt.classList.toggle('show', window.scrollY > 400);
+  navEl.classList.toggle('scrolled', window.scrollY > 10);
+  // Active nav link
+  document.querySelectorAll('section[id]').forEach(s => {
+    const top = s.offsetTop - 80, h = s.offsetHeight;
+    if (window.scrollY >= top && window.scrollY < top + h) {
+      document.querySelectorAll('.nlinks a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + s.id);
+      });
+    }
+  });
+});
+btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ---- PARTICLES ---- */
+(function () {
+  const p = document.getElementById('particles');
+  for (let i = 0; i < 28; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    const sz = Math.random() * 5 + 2;
+    el.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;animation-duration:${Math.random()*14+10}s;animation-delay:-${Math.random()*14}s;opacity:${Math.random()*.35+.08}`;
+    p.appendChild(el);
+  }
+})();
+
+/* ---- TYPEWRITER ---- */
+const twPhrases = ['Future Aerospace Engineer 🚀','GEMMA Club Leader 🏆','International Medalist 🥇','Coder & Innovator 💻','Math Olympiad Champion 🔢','Public Speaker 🎤'];
+let twIdx = 0, twChar = 0, twDel = false;
+const twEl = document.getElementById('typewriter');
+function typeLoop() {
+  const cur = twPhrases[twIdx];
+  if (!twDel) {
+    twEl.textContent = cur.slice(0, ++twChar);
+    if (twChar === cur.length) { twDel = true; setTimeout(typeLoop, 1800); return; }
+  } else {
+    twEl.textContent = cur.slice(0, --twChar);
+    if (twChar === 0) { twDel = false; twIdx = (twIdx + 1) % twPhrases.length; }
+  }
+  setTimeout(typeLoop, twDel ? 55 : 85);
+}
+setTimeout(typeLoop, 2000);
+
+/* ---- INTERSECTION OBSERVER ---- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('vis');
+    e.target.querySelectorAll('.pfill,.skfill').forEach(b => b.style.width = b.dataset.w + '%');
+    e.target.querySelectorAll('.ctr').forEach(counterAnim);
+  });
+}, { threshold: 0.13 });
+document.querySelectorAll('.fi,.fi-l,.fi-r,.titem').forEach(el => io.observe(el));
+
+/* ---- COUNTER ANIMATION ---- */
+function counterAnim(el) {
+  if (el._done) return;
+  el._done = true;
+  const target = +el.dataset.t, dur = 1600;
+  let cur = 0;
+  const step = target / (dur / 16);
+  const t = setInterval(() => {
+    cur += step;
+    if (cur >= target) { cur = target; clearInterval(t); }
+    el.textContent = Math.floor(cur);
+  }, 16);
+}
+
+/* ---- CERTIFICATES LIGHTBOX ---- */
+const certs = [
+  { ico:'🥇', tit:'🥇 Gold Medal', sub:'International Abacus Olympiad', desc:'Awarded 1st place among 500+ students from 25 countries. Perfect score in the Advanced Mental Math final round. Represented India with distinction.' },
+  { ico:'🥈', tit:'🥈 Silver Medal', sub:'International Essay Writing Competition', desc:'Outstanding essay on "Technology and Climate Change." Silver Medal among entries from 40+ countries. Essay published in GEMMA International Digest.' },
+  { ico:'🥉', tit:'🥉 Bronze Medal', sub:'International Student Speaker Competition', desc:'Persuasive speech on "AI and Education" at the international level. Bronze Medal among 300+ participants from 50 nations. Received a standing ovation.' },
+  { ico:'🔬', tit:'🌟 Top 20 Finalist', sub:'Young Scientist Award', desc:'Selected Top 20 Finalist for the Smart Irrigation System project. Presented before a panel of ISRO scientists and engineering faculty members.' },
+  { ico:'🏆', tit:'🏆 Innovation Award', sub:'School Innovation Award 2024', desc:'Won the School Innovation Award for the Smart Irrigation System. Project featured in the district-level science exhibition and local media coverage.' },
+  { ico:'🎨', tit:'🎨 Global Showcase', sub:'International Painting Olympics', desc:'Space-exploration themed artwork selected for the International Painting Olympics. Displayed in a global showcase across 12 countries in Asia and Europe.' },
+  { ico:'📜', tit:'📜 State Finalist', sub:'National Abacus Championship', desc:'State-level finalist certificate from the National Abacus Championship. Qualified after winning district and regional rounds consecutively.' },
+  { ico:'⭐', tit:'⭐ Excellence Award', sub:'Academic Excellence Award 2024', desc:'Awarded for maintaining top 3% academic performance throughout the academic year. Recognized at the Annual Prize Distribution Ceremony by the Principal.' }
+];
+let lbCur = 0;
+function openLb(i) {
+  lbCur = i; renderLb();
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function renderLb() {
+  const c = certs[lbCur];
+  document.getElementById('lbico').textContent = c.ico;
+  document.getElementById('lbtit').textContent = c.tit;
+  document.getElementById('lbsub').textContent = c.sub;
+  document.getElementById('lbdesc').textContent = c.desc;
+  document.getElementById('lbcount').textContent = (lbCur + 1) + ' / ' + certs.length;
+}
+function lbNav(dir) { lbCur = (lbCur + dir + certs.length) % certs.length; renderLb(); }
+function closeLb() { document.getElementById('lb').classList.remove('open'); document.body.style.overflow = ''; }
+function lbBgClose(e) { if (e.target === document.getElementById('lb')) closeLb(); }
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lb').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+});
+
+/* ---- TOAST ---- */
+let toastTimer;
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ---- FORM SUBMIT ---- */
+function sendMsg() {
+  const btn = document.getElementById('fsubBtn');
+  const email = document.getElementById('femail').value;
+  const msg = document.getElementById('fmsg').value;
+  if (!email || !msg) { showToast('⚠️ Please fill in all required fields.', 'error'); return; }
+  btn.disabled = true;
+  btn.innerHTML = '<span style="animation:ldpulse 1s infinite">⏳</span> Sending...';
+  setTimeout(() => {
+    btn.disabled = false;
+    btn.innerHTML = '✅ Message Sent!';
+    btn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
+    showToast('🎉 Your message was sent successfully!', 'success');
+    setTimeout(() => { btn.innerHTML = '🚀 Send Message'; btn.style.background = ''; }, 3500);
+  }, 1500);
+}
+
+/* ---- RESUME DOWNLOAD ---- */
+function dlResumeFn() {
+  showToast('📄 Resume PDF will be available on the live WordPress site!', 'success');
+}
+</script>
+</body>
+</html>
